@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102437" />
+    <meta
+      name="description"
+      content="Experiencia educativa interactiva sobre construcción colaborativa del conocimiento con tecnologías digitales."
+    />
+    <title>Unidad 2 | Construcción colaborativa del conocimiento</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Saltar al contenido principal</a>
+
+    <section id="welcomeScreen" class="welcome-screen" aria-labelledby="welcomeTitle">
+      <div class="welcome-content">
+        <div class="welcome-copy">
+          <p class="eyebrow">Unidad 2 · Experiencia de aprendizaje</p>
+          <h1 id="welcomeTitle">Construcción colaborativa del conocimiento con tecnologías digitales</h1>
+          <p class="welcome-lead">
+            Aprende a organizar equipos, dialogar con propósito, elegir herramientas pertinentes y construir
+            evidencias digitales que integren los aportes de todos.
+          </p>
+
+          <form id="welcomeForm" class="welcome-form" novalidate>
+            <label for="studentName">¿Cómo quieres que te llamemos durante el recorrido?</label>
+            <div class="welcome-field">
+              <input
+                id="studentName"
+                name="studentName"
+                type="text"
+                maxlength="60"
+                autocomplete="name"
+                placeholder="Escribe tu nombre"
+                aria-describedby="welcomeError"
+              />
+              <button class="button button-primary" type="submit">Comenzar recorrido</button>
+            </div>
+            <p id="welcomeError" class="form-message" role="alert"></p>
+          </form>
+
+          <div class="welcome-summary" aria-label="Resumen de la unidad">
+            <article>
+              <span class="summary-number">01</span>
+              <h2>Propósito</h2>
+              <p>Aplicar estrategias de colaboración digital en situaciones educativas auténticas.</p>
+            </article>
+            <article>
+              <span class="summary-number">02</span>
+              <h2>Competencias</h2>
+              <p>Comunicación, pensamiento crítico, autonomía, responsabilidad y gestión de información.</p>
+            </article>
+            <article>
+              <span class="summary-number">03</span>
+              <h2>Producto final</h2>
+              <p>Una planeación grupal y una solución argumentada con evidencias del proceso.</p>
+            </article>
+          </div>
+        </div>
+
+        <figure class="welcome-visual">
+          <div class="visual-frame">
+            <img
+              src="assets/presentadora.png"
+              alt="Presentadora de la unidad mostrando recursos de aprendizaje digital"
+              width="760"
+              height="760"
+            />
+          </div>
+          <figcaption>Tu guía te acompañará en los momentos clave del recorrido.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div id="learningApp" class="learning-app" hidden>
+      <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+      <aside id="sidebar" class="sidebar" aria-label="Navegación de la unidad">
+        <div class="sidebar-head">
+          <button
+            id="sidebarCollapse"
+            class="icon-button sidebar-collapse"
+            type="button"
+            aria-label="Contraer barra lateral"
+            title="Contraer barra lateral"
+          >
+            <span aria-hidden="true">«</span>
+          </button>
+          <button class="brand" type="button" data-route="mapa" aria-label="Volver al mapa de aprendizaje">
+            <span class="brand-mark" aria-hidden="true">U2</span>
+            <span class="brand-copy">
+              <strong>Aula colaborativa</strong>
+              <small>Tecnologías digitales</small>
+            </span>
+          </button>
+        </div>
+
+        <nav id="stageNav" class="stage-nav" aria-label="Etapas del recorrido"></nav>
+
+        <div class="sidebar-progress">
+          <div class="progress-heading">
+            <span>Progreso general</span>
+            <strong id="sidebarProgressText">0%</strong>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Progreso general"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span id="sidebarProgressBar"></span>
+          </div>
+          <p id="progressDetail">0 de 13 evidencias completadas</p>
+          <button class="text-button" type="button" data-route="mapa">Ver ruta completa</button>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="app-header">
+          <button
+            id="menuToggle"
+            class="icon-button menu-toggle"
+            type="button"
+            aria-controls="sidebar"
+            aria-expanded="false"
+            aria-label="Abrir menú de navegación"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+
+          <div class="header-copy">
+            <span id="headerContext">Unidad 2</span>
+            <strong id="studentGreeting">Hola. Continúa tu recorrido</strong>
+          </div>
+
+          <div class="header-progress" aria-label="Progreso actual">
+            <span id="headerProgressText">0%</span>
+            <div class="header-progress-track" aria-hidden="true"><span id="headerProgressBar"></span></div>
+          </div>
+
+          <button class="button button-secondary map-button" type="button" data-route="mapa">
+            Volver al mapa
+          </button>
+        </header>
+
+        <main id="mainContent" class="main-content" tabindex="-1">
+          <section class="view map-view" data-view="mapa" aria-labelledby="mapTitle" hidden>
+            <header class="map-hero">
+              <div class="map-hero-copy">
+                <p id="mapGreeting" class="map-greeting">Hola. Este es tu recorrido.</p>
+                <h1 id="mapTitle">Tu ruta de aprendizaje</h1>
+                <p>Avanza paso a paso y completa cada desafío.</p>
+                <p id="routeGuidance" class="route-guidance" aria-live="polite">
+                  Comienza por la introducción para conocer el propósito de la unidad.
+                </p>
+              </div>
+
+              <div class="map-progress-panel">
+                <div class="map-progress-topline">
+                  <span>Progreso general</span>
+                  <details class="map-options">
+                    <summary aria-label="Abrir opciones de progreso" title="Opciones de progreso">
+                      <span aria-hidden="true">•••</span>
+                    </summary>
+                    <div class="map-options-menu">
+                      <button id="resetProgressMap" type="button">Reiniciar progreso</button>
+                    </div>
+                  </details>
+                </div>
+                <strong id="mapProgressPercent" class="map-progress-percent">0%</strong>
+                <div
+                  id="mapProgressTrack"
+                  class="map-progress-track"
+                  role="progressbar"
+                  aria-label="Progreso general de la unidad"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  aria-valuenow="0"
+                >
+                  <span id="mapProgressBar"></span>
+                </div>
+                <p id="mapStageProgress">0 de 9 etapas formativas completadas</p>
+                <small>El anexo es un recurso complementario y no afecta tu avance.</small>
+              </div>
+            </header>
+
+            <div class="learning-route-layout">
+              <section class="route-panel" aria-labelledby="routeTitle">
+                <div class="route-panel-heading">
+                  <div>
+                    <p class="eyebrow">Recorrido de la unidad</p>
+                    <h2 id="routeTitle">Diez pasos, una meta común</h2>
+                  </div>
+                  <span class="route-legend">Selecciona una etapa</span>
+                </div>
+                <ol id="learningMap" class="learning-map"></ol>
+              </section>
+
+              <div id="routeDetailColumn" class="route-detail-column">
+                <article id="stageDetail" class="stage-detail" aria-live="polite"></article>
+              </div>
+            </div>
+          </section>
+
+          <section class="view" data-view="introduccion" aria-labelledby="introTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 1 · Introducción</p>
+                <h1 id="introTitle">Aprender juntos en entornos digitales</h1>
+                <p>
+                  La tecnología adquiere valor educativo cuando ayuda a dialogar, organizar responsabilidades,
+                  producir evidencias y revisar lo construido por el equipo.
+                </p>
+              </div>
+              <span class="topic-status" data-topic-status="introduccion">Pendiente</span>
+            </div>
+
+            <article class="visual-card" aria-labelledby="digitalMindTitle">
+              <div class="visual-card-heading">
+                <div>
+                  <span class="visual-label">Mapa mental interactivo 1</span>
+                  <h2 id="digitalMindTitle">Aprendizaje colaborativo digital</h2>
+                  <p>Explora cómo participantes, comunicación, roles, herramientas y evidencias se conectan con una meta compartida.</p>
+                </div>
+                <button class="icon-text-button" type="button" data-expand-visual="digital-learning">Ver ampliada</button>
+              </div>
+              <div
+                class="visual-stage"
+                data-visual="digital-learning"
+                aria-label="Mapa mental del aprendizaje colaborativo digital con ocho ramas relacionadas"
+              ></div>
+              <details class="visual-explainer">
+                <summary>Ver explicación</summary>
+                <p>
+                  El mapa distingue los elementos humanos, pedagógicos y tecnológicos. Selecciona una rama para observar
+                  su función y un ejemplo. Las herramientas conectan a las personas, pero la meta, los acuerdos y la
+                  evaluación son los que convierten la interacción en aprendizaje.
+                </p>
+              </details>
+              <p class="visual-source">Fuente base: guía didáctica local y UNESCO, aprendizaje digital.</p>
+            </article>
+
+            <section class="topic-summary" aria-labelledby="introSummaryTitle">
+              <span>Nivel 2 · Resumen</span>
+              <h2 id="introSummaryTitle">La tecnología es un medio, no la meta</h2>
+              <p>
+                El aprendizaje colaborativo digital ocurre cuando un equipo dialoga, toma decisiones y transforma sus
+                aportes en un producto común. Las aplicaciones facilitan la comunicación, la organización y el registro,
+                pero no sustituyen la intención pedagógica. Para que exista colaboración auténtica se necesitan una meta
+                compartida, responsabilidades visibles, acuerdos de comunicación, revisión entre pares y evidencias del
+                proceso. En esta unidad aprenderás a reconocer esos componentes, elegir herramientas pertinentes y diseñar
+                una actividad en la que cada integrante contribuya al aprendizaje individual y colectivo.
+              </p>
+            </section>
+
+            <details class="deep-dive">
+              <summary>Profundizar en el tema</summary>
+              <div class="deep-dive-content">
+                <section>
+                  <h2>De usar aplicaciones a construir conocimiento</h2>
+                  <p>
+                    Una actividad digital es colaborativa cuando exige que las ideas circulen, se contrasten y se integren.
+                    El estudiante deja de ser receptor: pregunta, propone, escucha, revisa fuentes y ayuda a mejorar una
+                    producción que representa al equipo.
+                  </p>
+                </section>
+                <div class="application-grid">
+                  <article><span>Comprender</span><p>Explicar cómo se construye conocimiento con otras personas.</p></article>
+                  <article><span>Decidir</span><p>Elegir herramientas según una necesidad pedagógica.</p></article>
+                  <article><span>Aplicar</span><p>Definir roles, acuerdos, evidencias y retroalimentación.</p></article>
+                  <article><span>Evaluar</span><p>Valorar el proceso y el producto colectivo.</p></article>
+                </div>
+                <aside class="example-callout">
+                  <strong>Ejemplo educativo</strong>
+                  <p>Un equipo analiza un problema, registra acuerdos en un tablero y revisa conjuntamente un documento antes de publicarlo.</p>
+                </aside>
+                <aside class="exploration-prompt">
+                  <strong>Pregunta de exploración</strong>
+                  <p>Piensa en un trabajo grupal reciente: ¿qué decisión concreta habría mejorado la participación?</p>
+                </aside>
+              </div>
+            </details>
+
+            <article class="video-card" data-video-card>
+              <div class="video-card-copy">
+                <span class="visual-label">Video verificado</span>
+                <h2>Tecnología en la educación</h2>
+                <p>Presenta la pregunta central del Informe GEM: la tecnología debe evaluarse por su aporte real al aprendizaje.</p>
+                <dl><dt>Canal</dt><dd>GEM Report UNESCO</dd><dt>Duración</dt><dd>2:11</dd></dl>
+                <p class="video-question"><strong>Después de verlo:</strong> ¿qué criterio usarías para decidir si una tecnología mejora una actividad?</p>
+                <a href="https://www.youtube.com/watch?v=LPnOR9Uhjdw" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+              </div>
+              <div class="video-frame" data-video-slot="LPnOR9Uhjdw">
+                <button class="button button-primary" type="button" data-load-video="LPnOR9Uhjdw" data-video-title="Tecnología en la educación">Reproducir video</button>
+              </div>
+            </article>
+
+            <details class="module-sources">
+              <summary>Fuentes y recursos consultados</summary>
+              <ul>
+                <li>UNESCO. <em>Qué necesita saber acerca del aprendizaje digital y la transformación de la educación</em> (actualizado en 2024). <a href="https://www.unesco.org/es/digital-education/need-know" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>UNESCO. <em>Aprendizaje digital y transformación de la educación</em>. <a href="https://www.unesco.org/es/digital-education" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>Guía didáctica local, <em>Construcción colaborativa del conocimiento con tecnologías digitales</em> (2026).</li>
+              </ul>
+              <p>Fecha de consulta de enlaces: 13 de julio de 2026.</p>
+            </details>
+
+            <section class="topic-check" data-topic-check="introduccion" aria-labelledby="introCheckTitle">
+              <div>
+                <span class="check-label">Comprobación breve</span>
+                <h2 id="introCheckTitle">¿Cuándo existe colaboración auténtica?</h2>
+              </div>
+              <fieldset>
+                <legend class="sr-only">Selecciona una respuesta</legend>
+                <label><input type="radio" name="check-introduccion" value="a" /> Cuando todos usan la misma aplicación.</label>
+                <label><input type="radio" name="check-introduccion" value="b" /> Cuando el grupo acuerda, aporta, revisa y construye un producto integrado.</label>
+                <label><input type="radio" name="check-introduccion" value="c" /> Cuando cada persona entrega una parte sin leer las demás.</label>
+              </fieldset>
+              <div class="check-actions">
+                <button class="button button-primary" type="button" data-check-topic="introduccion">Comprobar y continuar</button>
+                <p class="feedback" data-topic-feedback="introduccion" aria-live="polite"></p>
+              </div>
+            </section>
+          </section>
+
+          <section class="view" data-view="fundamentacion" aria-labelledby="foundationTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 2 · Módulo 1</p>
+                <h1 id="foundationTitle">Fundamentación del aprendizaje colaborativo</h1>
+                <p>
+                  Un enfoque pedagógico basado en la interdependencia positiva, la responsabilidad compartida y la
+                  construcción de significados mediante el diálogo.
+                </p>
+              </div>
+              <span class="topic-status" data-topic-status="fundamentacion">Bloqueado</span>
+            </div>
+
+            <article class="visual-card" aria-labelledby="anatomyTitle">
+              <div class="visual-card-heading">
+                <div>
+                  <span class="visual-label">Infografía original 1</span>
+                  <h2 id="anatomyTitle">Anatomía del aprendizaje colaborativo</h2>
+                  <p>Selecciona uno de los seis componentes que sostienen la construcción compartida del conocimiento.</p>
+                </div>
+                <button class="icon-text-button" type="button" data-expand-visual="anatomy">Ver ampliada</button>
+              </div>
+              <div class="visual-stage" data-visual="anatomy" aria-label="Diagrama radial con seis componentes del aprendizaje colaborativo"></div>
+              <details class="visual-explainer">
+                <summary>Ver explicación</summary>
+                <p>
+                  Ningún componente funciona de forma aislada. La meta orienta; la interdependencia conecta los aportes;
+                  la responsabilidad evita la participación desigual; la comunicación permite negociar; la
+                  retroalimentación mejora las ideas; y el producto colectivo demuestra la integración.
+                </p>
+              </details>
+              <p class="visual-source">Fuente base: guía didáctica local y Center for Teaching and Learning de RIT.</p>
+            </article>
+
+            <section class="topic-summary" aria-labelledby="foundationSummaryTitle">
+              <span>Nivel 2 · Resumen</span>
+              <h2 id="foundationSummaryTitle">Colaborar significa depender, responder y construir</h2>
+              <p>
+                El aprendizaje colaborativo reúne a dos o más estudiantes para comprender, discutir, crear y evaluar
+                saberes de manera conjunta. Cada integrante aporta algo necesario y responde tanto por su compromiso
+                como por la calidad del resultado común. La interacción transforma las ideas iniciales mediante diálogo,
+                contraste de fuentes y revisión entre pares. El docente no desaparece: diseña la tarea, plantea criterios,
+                acompaña los acuerdos y ofrece retroalimentación. Por eso, dividir un informe en fragmentos no basta; el
+                producto debe mostrar integración y decisiones compartidas.
+              </p>
+            </section>
+
+            <div class="visual-pair">
+              <article class="visual-card compact-visual" aria-labelledby="mediationTitle">
+                <div class="visual-card-heading">
+                  <div><span class="visual-label">Mapa mental interactivo 2</span><h2 id="mediationTitle">Mediación docente</h2></div>
+                  <button class="icon-text-button" type="button" data-expand-visual="teacher-mediation">Ver ampliada</button>
+                </div>
+                <div class="visual-stage" data-visual="teacher-mediation" aria-label="Mapa mental de siete acciones de mediación docente"></div>
+                <details class="visual-explainer"><summary>Ver explicación</summary><p>La autonomía se construye con orientación gradual: el docente diseña condiciones, formula preguntas y ayuda al equipo a evaluar su proceso.</p></details>
+              </article>
+
+              <article class="visual-card compact-visual" aria-labelledby="communicationTitle">
+                <div class="visual-card-heading">
+                  <div><span class="visual-label">Comparación visual 1</span><h2 id="communicationTitle">Sincrónica y asincrónica</h2></div>
+                  <button class="icon-text-button" type="button" data-expand-visual="communication-modes">Ver ampliada</button>
+                </div>
+                <div class="visual-stage" data-visual="communication-modes" aria-label="Comparación entre comunicación sincrónica y asincrónica"></div>
+                <details class="visual-explainer"><summary>Ver explicación</summary><p>La primera facilita decisiones inmediatas; la segunda conserva argumentos y permite participar en distintos momentos. Un diseño sólido combina ambas.</p></details>
+              </article>
+            </div>
+
+            <details class="deep-dive">
+              <summary>Profundizar en el tema</summary>
+              <div class="deep-dive-content">
+                <section>
+                  <h2>Construcción conjunta del conocimiento</h2>
+                  <p>
+                    Cada integrante pregunta, escucha, propone, contrasta información y negocia significados. La calidad
+                    depende del contenido final y también de la coordinación, las decisiones y la revisión documentada.
+                  </p>
+                </section>
+                <aside class="example-callout">
+                  <strong>Ejemplo educativo · Campaña universitaria</strong>
+                  <p>Un equipo investiga el uso responsable de la inteligencia artificial. La curadora valida fuentes, el relator integra hallazgos, el coordinador organiza fechas y el revisor aplica la rúbrica. Todos comentan y aprueban la versión final.</p>
+                </aside>
+                <div class="principle-strip" aria-label="Relación entre principios">
+                  <span>Meta común</span><span>Roles y acuerdos</span><span>Evidencias</span><span>Criterios de calidad</span>
+                </div>
+                <aside class="exploration-prompt"><strong>Pregunta de exploración</strong><p>¿Qué evidencia demostraría que todos participaron y que sus aportes fueron revisados?</p></aside>
+              </div>
+            </details>
+
+            <article class="video-card" data-video-card>
+              <div class="video-card-copy">
+                <span class="visual-label">Video verificado</span>
+                <h2>Aprendizaje colaborativo y tecnologías digitales</h2>
+                <p>Una referencia breve para observar cómo la colaboración puede abordarse en procesos de formación docente.</p>
+                <dl><dt>Canal</dt><dd>unseteve</dd><dt>Duración</dt><dd>1:43</dd></dl>
+                <p class="video-question"><strong>Después de verlo:</strong> ¿qué función cumple la tecnología dentro del proceso colaborativo?</p>
+                <a href="https://www.youtube.com/watch?v=32oOMe2Zmis" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+              </div>
+              <div class="video-frame" data-video-slot="32oOMe2Zmis">
+                <button class="button button-primary" type="button" data-load-video="32oOMe2Zmis" data-video-title="Aprendizaje colaborativo y tecnologías digitales">Reproducir video</button>
+              </div>
+            </article>
+
+            <details class="module-sources">
+              <summary>Fuentes y recursos consultados</summary>
+              <ul>
+                <li>Rochester Institute of Technology, Center for Teaching and Learning. <em>Collaborative Learning</em>. <a href="https://www.rit.edu/teaching/collaborative-learning" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>University of New Hampshire. <em>Collaborative Learning</em>. <a href="https://www.unh.edu/teaching-learning-resource-hub/teaching-learning/collaborative-learning" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>Guía didáctica local, tarjetas 1 y 2 (2026).</li>
+              </ul>
+              <p>Fecha de consulta de enlaces: 13 de julio de 2026.</p>
+            </details>
+
+            <section class="topic-check" data-topic-check="fundamentacion" aria-labelledby="foundationCheckTitle">
+              <div><span class="check-label">Comprobación breve</span><h2 id="foundationCheckTitle">¿Qué expresa la interdependencia positiva?</h2></div>
+              <fieldset>
+                <legend class="sr-only">Selecciona una respuesta</legend>
+                <label><input type="radio" name="check-fundamentacion" value="a" /> Cada integrante puede ignorar el trabajo de los demás.</label>
+                <label><input type="radio" name="check-fundamentacion" value="b" /> Cada aporte resulta necesario para alcanzar la meta común.</label>
+                <label><input type="radio" name="check-fundamentacion" value="c" /> El docente realiza la parte más difícil del producto.</label>
+              </fieldset>
+              <div class="check-actions">
+                <button class="button button-primary" type="button" data-check-topic="fundamentacion">Comprobar y continuar</button>
+                <p class="feedback" data-topic-feedback="fundamentacion" aria-live="polite"></p>
+              </div>
+            </section>
+          </section>
+
+          <section class="view" data-view="tipos" aria-labelledby="typesTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 3 · Módulo 2</p>
+                <h1 id="typesTitle">Tipos de aprendizaje colaborativo</h1>
+                <p>Cada tipo responde a una duración, un propósito y un nivel de continuidad diferentes.</p>
+              </div>
+              <span class="topic-status" data-topic-status="tipos">Bloqueado</span>
+            </div>
+
+            <article class="visual-card" aria-labelledby="typesInfographicTitle">
+              <div class="visual-card-heading">
+                <div>
+                  <span class="visual-label">Infografía original 3</span>
+                  <h2 id="typesInfographicTitle">Tres formas de organizar la colaboración</h2>
+                  <p>Compara duración, organización, mediación, ejemplo y evidencia esperada en cada modalidad.</p>
+                </div>
+                <button class="icon-text-button" type="button" data-expand-visual="collaboration-types">Ver ampliada</button>
+              </div>
+              <div class="visual-stage" data-visual="collaboration-types" aria-label="Tres bloques conectados: colaboración formal, informal y grupo base"></div>
+              <details class="visual-explainer"><summary>Ver explicación</summary><p>Las tres modalidades pueden usar las mismas aplicaciones; lo que cambia es la intención, el tiempo disponible, el grado de planificación y la estabilidad del equipo.</p></details>
+              <p class="visual-source">Fuente base: guía didáctica local, tabla de tipos de aprendizaje colaborativo.</p>
+            </article>
+
+            <section class="topic-summary" aria-labelledby="typesSummaryTitle">
+              <span>Nivel 2 · Resumen</span>
+              <h2 id="typesSummaryTitle">La duración y la intención definen el tipo</h2>
+              <p>
+                La colaboración formal se planifica para alcanzar un objetivo durante una o varias sesiones y deja un
+                producto evaluable. La informal es breve: activa conocimientos, aclara dudas o contrasta ideas en pocos
+                minutos. El grupo base permanece durante semanas o un curso y ofrece seguimiento, confianza y apoyo
+                académico. Ninguna modalidad depende de una herramienta específica. La elección responde al propósito,
+                la estabilidad requerida y la evidencia esperada. Una misma asignatura puede combinar las tres para
+                activar, desarrollar y acompañar el aprendizaje.
+              </p>
+            </section>
+
+            <section class="scenario-explorer" aria-labelledby="typesCaseTitle">
+              <div>
+                <span class="visual-label">Pregunta de exploración</span>
+                <h2 id="typesCaseTitle">¿A qué tipo corresponde?</h2>
+                <p>El mismo equipo revisa cada semana sus avances, dificultades y acuerdos durante todo el semestre.</p>
+              </div>
+              <div class="scenario-options" role="group" aria-label="Selecciona el tipo de aprendizaje">
+                <button type="button" data-type-scenario="formal" aria-pressed="false">Formal</button>
+                <button type="button" data-type-scenario="informal" aria-pressed="false">Informal</button>
+                <button type="button" data-type-scenario="base" aria-pressed="false">Grupo base</button>
+              </div>
+              <p id="typeScenarioFeedback" class="feedback" aria-live="polite"></p>
+            </section>
+
+            <details class="deep-dive">
+              <summary>Profundizar en el tema</summary>
+              <div class="deep-dive-content">
+                <div class="definition-grid">
+                  <article><span>Formal</span><h2>Proyecto con propósito definido</h2><p>Media o larga duración, organización planificada y evidencia como investigación, debate o propuesta.</p></article>
+                  <article><span>Informal</span><h2>Interacción breve y focalizada</h2><p>Minutos o una sesión, con preguntas en parejas, lluvia de ideas, chat o revisión rápida entre pares.</p></article>
+                  <article><span>Grupo base</span><h2>Acompañamiento estable</h2><p>Varias semanas, seguimiento periódico y evidencias como portafolio, mentoría o registro de avances.</p></article>
+                </div>
+                <aside class="example-callout"><strong>Una clase, tres decisiones</strong><p>La docente abre con una pregunta informal, desarrolla una investigación formal y mantiene grupos base para revisar el progreso semanal.</p></aside>
+                <aside class="exploration-prompt"><strong>Aplicación práctica</strong><p>Para un proyecto de ocho semanas conviene una estructura formal apoyada por un grupo base estable.</p></aside>
+              </div>
+            </details>
+
+            <details class="module-sources">
+              <summary>Fuentes y recursos consultados</summary>
+              <ul>
+                <li>Guía didáctica local, <em>Tipos de aprendizaje colaborativo</em> (2026).</li>
+                <li>Rochester Institute of Technology. <em>Collaborative Learning</em>. <a href="https://www.rit.edu/teaching/collaborative-learning" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+              </ul>
+              <p>Fecha de consulta de enlaces: 13 de julio de 2026.</p>
+            </details>
+
+            <section class="topic-check" data-topic-check="tipos" aria-labelledby="typesCheckTitle">
+              <div><span class="check-label">Comprobación breve</span><h2 id="typesCheckTitle">¿Qué caracteriza a un grupo base?</h2></div>
+              <fieldset>
+                <legend class="sr-only">Selecciona una respuesta</legend>
+                <label><input type="radio" name="check-tipos" value="a" /> Es un equipo estable que se apoya durante un periodo prolongado.</label>
+                <label><input type="radio" name="check-tipos" value="b" /> Solo existe durante una pregunta rápida.</label>
+                <label><input type="radio" name="check-tipos" value="c" /> No necesita metas ni seguimiento.</label>
+              </fieldset>
+              <div class="check-actions"><button class="button button-primary" type="button" data-check-topic="tipos">Comprobar y continuar</button><p class="feedback" data-topic-feedback="tipos" aria-live="polite"></p></div>
+            </section>
+          </section>
+
+          <section class="view" data-view="comparacion" aria-labelledby="comparisonTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 4 · Módulo 3</p>
+                <h1 id="comparisonTitle">Aprendizaje cooperativo y colaborativo</h1>
+                <p>Ambos trabajan con metas grupales, pero distribuyen de forma distinta las decisiones y la autonomía.</p>
+              </div>
+              <span class="topic-status" data-topic-status="comparacion">Bloqueado</span>
+            </div>
+
+            <article class="visual-card" aria-labelledby="comparisonVisualTitle">
+              <div class="visual-card-heading">
+                <div>
+                  <span class="visual-label">Infografía original 2 · Comparación visual 2</span>
+                  <h2 id="comparisonVisualTitle">Cooperativo vs. colaborativo</h2>
+                  <p>Selecciona un criterio para contrastar ambos enfoques sin perder la idea que comparten.</p>
+                </div>
+                <button class="icon-text-button" type="button" data-expand-visual="cooperative-collaborative">Ver ampliada</button>
+              </div>
+              <div class="visual-stage" data-visual="cooperative-collaborative" aria-label="Comparación visual de siete criterios entre aprendizaje cooperativo y colaborativo"></div>
+              <details class="visual-explainer"><summary>Ver explicación</summary><p>Ambos promueven el aprendizaje con otras personas. La diferencia principal está en quién estructura el proceso, cuánto decide el equipo y cómo se integra el producto.</p></details>
+              <p class="visual-source">Fuente base: guía didáctica local; síntesis contrastada con recursos universitarios sobre aprendizaje cooperativo y colaborativo.</p>
+            </article>
+
+            <section class="topic-summary" aria-labelledby="comparisonSummaryTitle">
+              <span>Nivel 2 · Resumen</span>
+              <h2 id="comparisonSummaryTitle">Dos enfoques útiles con grados distintos de autonomía</h2>
+              <p>
+                En el aprendizaje cooperativo, el docente suele definir la tarea, distribuir responsabilidades y ofrecer
+                una estructura detallada. En el colaborativo, el equipo negocia roles, toma más decisiones y revisa un
+                producto integrado con acompañamiento docente. Ambos requieren metas grupales, interacción y
+                responsabilidad. Ninguno es superior en todos los contextos: la elección depende de la experiencia del
+                grupo, el tiempo, la complejidad del reto y la autonomía esperada. Una secuencia formativa puede comenzar
+                con estructura cooperativa y avanzar hacia una colaboración más autorregulada.
+              </p>
+            </section>
+
+            <article class="visual-card compact-visual" aria-labelledby="qualityMindTitle">
+              <div class="visual-card-heading">
+                <div><span class="visual-label">Mapa mental interactivo 3</span><h2 id="qualityMindTitle">Trabajo colaborativo de calidad</h2><p>Las relaciones interpersonales sostienen la argumentación y los acuerdos académicos.</p></div>
+                <button class="icon-text-button" type="button" data-expand-visual="quality-work">Ver ampliada</button>
+              </div>
+              <div class="visual-stage" data-visual="quality-work" aria-label="Mapa mental con siete condiciones de un trabajo colaborativo de calidad"></div>
+              <details class="visual-explainer"><summary>Ver explicación</summary><p>Confianza, respeto y escucha crean condiciones para participar; responsabilidad, argumentación y acuerdos convierten esa participación en una producción rigurosa.</p></details>
+            </article>
+
+            <details class="deep-dive">
+              <summary>Profundizar en el tema</summary>
+              <div class="deep-dive-content">
+                <section><h2>La diferencia está en cómo se organiza el proceso</h2><p>El cooperativo ofrece mayor estructura inicial; el colaborativo desplaza decisiones hacia el equipo y exige autorregulación, negociación e integración de perspectivas.</p></section>
+                <div class="decision-path" aria-label="Criterio de elección entre enfoques">
+                  <article><span>Alta estructura inicial</span><strong>Conviene un diseño cooperativo</strong><p>Roles y pasos definidos ayudan a grupos que comienzan.</p></article>
+                  <article><span>Negociación y producción integrada</span><strong>Conviene un diseño colaborativo</strong><p>El equipo decide cómo investigar, contrastar y revisar.</p></article>
+                </div>
+                <aside class="example-callout"><strong>Ejemplo · Dos formas de producir un informe</strong><p>Una plantilla cerrada con secciones asignadas es principalmente cooperativa. Un equipo que define preguntas, contrasta hallazgos y unifica la voz del texto trabaja de forma colaborativa.</p></aside>
+                <aside class="exploration-prompt"><strong>Pregunta de exploración</strong><p>¿En qué momento de un curso conviene ofrecer más estructura y cuándo puede cederse autonomía?</p></aside>
+              </div>
+            </details>
+
+            <details class="module-sources">
+              <summary>Fuentes y recursos consultados</summary>
+              <ul>
+                <li>Northern Illinois University. <em>Cooperative Learning</em>. <a href="https://www.niu.edu/citl/resources/guides/instructional-guide/cooperative-learning.shtml" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>Rochester Institute of Technology. <em>Collaborative Learning</em>. <a href="https://www.rit.edu/teaching/collaborative-learning" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>Guía didáctica local, tabla comparativa de enfoques (2026).</li>
+              </ul>
+              <p>Fecha de consulta de enlaces: 13 de julio de 2026.</p>
+            </details>
+
+            <section class="topic-check" data-topic-check="comparacion" aria-labelledby="comparisonCheckTitle">
+              <div><span class="check-label">Comprobación breve</span><h2 id="comparisonCheckTitle">¿Qué rasgo es más propio del aprendizaje colaborativo?</h2></div>
+              <fieldset><legend class="sr-only">Selecciona una respuesta</legend><label><input type="radio" name="check-comparacion" value="a" /> El docente asigna cada paso y cada parte.</label><label><input type="radio" name="check-comparacion" value="b" /> El grupo negocia decisiones y revisa un producto integrado.</label><label><input type="radio" name="check-comparacion" value="c" /> Cada integrante responde solo por su fragmento.</label></fieldset>
+              <div class="check-actions"><button class="button button-primary" type="button" data-check-topic="comparacion">Comprobar y continuar</button><p class="feedback" data-topic-feedback="comparacion" aria-live="polite"></p></div>
+            </section>
+          </section>
+
+          <section class="view" data-view="herramientas" aria-labelledby="toolsTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 5 · Módulo 4</p>
+                <h1 id="toolsTitle">Herramientas digitales para colaborar</h1>
+                <p>La mejor herramienta es la que responde a la necesidad, puede usarse con equidad y deja evidencias útiles.</p>
+              </div>
+              <span class="topic-status" data-topic-status="herramientas">Bloqueado</span>
+            </div>
+
+            <article class="visual-card" aria-labelledby="toolsEcosystemTitle">
+              <div class="visual-card-heading">
+                <div>
+                  <span class="visual-label">Infografía original 4</span>
+                  <h2 id="toolsEcosystemTitle">Ecosistema de herramientas digitales</h2>
+                  <p>Empieza por una necesidad pedagógica. Al seleccionarla verás herramientas, uso, evidencia, precaución y ejemplo.</p>
+                </div>
+                <button class="icon-text-button" type="button" data-expand-visual="tool-ecosystem">Ver ampliada</button>
+              </div>
+              <div class="visual-stage" data-visual="tool-ecosystem" aria-label="Mapa de herramientas organizado por siete necesidades pedagógicas"></div>
+              <details class="visual-explainer"><summary>Ver explicación</summary><p>Las marcas aparecen como opciones dentro de una función. La decisión debe considerar objetivo, acceso, permisos, privacidad, conectividad y evidencia del proceso.</p></details>
+              <p class="visual-source">Fuente base: guía didáctica local, Informe GEM 2023 y documentación oficial de Google y Microsoft Educación.</p>
+            </article>
+
+            <section class="topic-summary" aria-labelledby="toolsSummaryTitle">
+              <span>Nivel 2 · Resumen</span>
+              <h2 id="toolsSummaryTitle">Primero la necesidad; después, la aplicación</h2>
+              <p>
+                Una herramienta colaborativa debe elegirse por la acción que el equipo necesita realizar: comunicar,
+                crear, organizar, debatir, compartir, presentar o evaluar. También debe ser accesible, compatible con los
+                dispositivos disponibles y capaz de conservar evidencias. Google Docs o Word Online favorecen la
+                coedición; Drive y OneDrive organizan archivos; Teams, Meet o Zoom apoyan encuentros; Trello y Notion
+                visibilizan tareas; Padlet y Miro organizan aportes. Ninguna plataforma resuelve por sí sola la pedagogía:
+                demasiadas herramientas pueden fragmentar la información y excluir participantes.
+              </p>
+            </section>
+
+            <details class="deep-dive">
+              <summary>Profundizar en el tema</summary>
+              <div class="deep-dive-content">
+                <section class="tool-recommender" aria-labelledby="recommenderTitle">
+                  <span class="visual-label">Decisión guiada</span>
+                  <h2 id="recommenderTitle">¿Qué necesita hacer el equipo?</h2>
+                  <label for="toolNeed">Selecciona la necesidad principal</label>
+                  <select id="toolNeed">
+                    <option value="redactar">Redactar y revisar un documento</option>
+                    <option value="almacenar">Compartir archivos y versiones</option>
+                    <option value="comunicar">Reunirse y tomar acuerdos</option>
+                    <option value="organizar">Asignar tareas y fechas</option>
+                    <option value="debatir">Argumentar de forma asincrónica</option>
+                    <option value="visualizar">Organizar una lluvia de ideas</option>
+                    <option value="presentar">Socializar el producto final</option>
+                  </select>
+                  <div id="toolRecommendation" class="recommendation-result" aria-live="polite"></div>
+                </section>
+                <div class="criteria-visual" aria-label="Cinco criterios para elegir una herramienta">
+                  <span>Objetivo de aprendizaje</span><span>Accesibilidad</span><span>Privacidad y permisos</span><span>Versiones y evidencias</span><span>Compatibilidad</span>
+                </div>
+                <aside class="example-callout"><strong>Aplicación práctica</strong><p>Para redactar una propuesta, basta un documento compartido, una carpeta de evidencias y un canal de acuerdos. Incorporar más plataformas solo se justifica si cumplen otra función necesaria.</p></aside>
+                <aside class="exploration-prompt"><strong>Pregunta de exploración</strong><p>¿Qué riesgo aparece cuando el equipo adopta demasiadas herramientas al mismo tiempo?</p></aside>
+              </div>
+            </details>
+
+            <details class="module-sources">
+              <summary>Fuentes y recursos consultados</summary>
+              <ul>
+                <li>UNESCO. <em>Informe GEM 2023: Tecnología en la educación</em>. <a href="https://gem-report-2023.unesco.org/es/tecnologia-en-la-educacion/" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>Google for Education. <em>Recursos para profesores y alumnos</em>. <a href="https://edu.google.com/intl/es-419_ALL/" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>Microsoft Support. <em>Introducción a Microsoft Educación</em>. <a href="https://support.microsoft.com/es-es/education/get-started" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>Guía didáctica local, matriz de herramientas colaborativas (2026).</li>
+              </ul>
+              <p>Fecha de consulta de enlaces: 13 de julio de 2026.</p>
+            </details>
+
+            <section class="topic-check" data-topic-check="herramientas" aria-labelledby="toolsCheckTitle">
+              <div><span class="check-label">Comprobación breve</span><h2 id="toolsCheckTitle">¿Cuál es el mejor criterio de selección?</h2></div>
+              <fieldset><legend class="sr-only">Selecciona una respuesta</legend><label><input type="radio" name="check-herramientas" value="a" /> Que la herramienta sea popular.</label><label><input type="radio" name="check-herramientas" value="b" /> Que responda al objetivo, sea accesible y deje evidencia del proceso.</label><label><input type="radio" name="check-herramientas" value="c" /> Que tenga la mayor cantidad de funciones.</label></fieldset>
+              <div class="check-actions"><button class="button button-primary" type="button" data-check-topic="herramientas">Comprobar y continuar</button><p class="feedback" data-topic-feedback="herramientas" aria-live="polite"></p></div>
+            </section>
+          </section>
+
+          <section class="view" data-view="inteligencia" aria-labelledby="intelligenceTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 6 · Módulo 5</p>
+                <h1 id="intelligenceTitle">Inteligencia colectiva</h1>
+                <p>La capacidad de un grupo para integrar perspectivas, conservar memoria y tomar mejores decisiones.</p>
+              </div>
+              <span class="topic-status" data-topic-status="inteligencia">Bloqueado</span>
+            </div>
+
+            <article class="visual-card" aria-labelledby="collectiveCycleTitle">
+              <div class="visual-card-heading">
+                <div>
+                  <span class="visual-label">Infografía original 5 · Ciclo interactivo</span>
+                  <h2 id="collectiveCycleTitle">Cómo emerge la inteligencia colectiva</h2>
+                  <p>Recorre siete momentos desde el aporte individual hasta la creación de nuevo conocimiento.</p>
+                </div>
+                <button class="icon-text-button" type="button" data-expand-visual="collective-cycle">Ver ampliada</button>
+              </div>
+              <div class="visual-stage" data-visual="collective-cycle" aria-label="Ciclo de siete pasos de la inteligencia colectiva"></div>
+              <details class="visual-explainer"><summary>Ver explicación</summary><p>El ciclo no termina con una entrega: la retroalimentación transforma el producto en nuevo conocimiento y abre otra ronda de aportes, contraste y decisión.</p></details>
+              <p class="visual-source">Fuente base: guía didáctica local, OECD y UNESCO sobre inteligencia colectiva.</p>
+            </article>
+
+            <section class="topic-summary" aria-labelledby="intelligenceSummaryTitle">
+              <span>Nivel 2 · Resumen</span>
+              <h2 id="intelligenceSummaryTitle">La diversidad se convierte en una capacidad del grupo</h2>
+              <p>
+                La inteligencia colectiva es la capacidad de un grupo para pensar, aprender y resolver problemas mediante
+                aportes diversos. No exige que todos opinen igual: requiere compartir información, explicar razones,
+                contrastar alternativas, conservar la memoria del proceso y tomar decisiones con criterios. En educación
+                digital, foros, documentos compartidos y comunidades virtuales permiten registrar versiones, comentarios
+                y acuerdos. El valor no surge de acumular opiniones, sino de revisarlas e integrarlas hasta producir una
+                solución que ninguna persona habría construido de la misma manera trabajando sola.
+              </p>
+            </section>
+
+            <details class="deep-dive">
+              <summary>Profundizar en el tema</summary>
+              <div class="deep-dive-content">
+                <section><h2>Conocimiento que emerge de la interacción</h2><p>La diversidad de experiencias se vuelve útil cuando el grupo dispone de reglas de participación, escucha activa, memoria compartida y criterios para evaluar alternativas.</p></section>
+                <aside class="example-callout"><strong>Ejemplo solicitado</strong><p>Un grupo construye una propuesta educativa en un documento compartido, revisa los aportes y produce una solución conjunta.</p></aside>
+                <div class="collective-evidence" aria-label="Evidencias de inteligencia colectiva">
+                  <article><span>Antes</span><p>Ideas, fuentes, preguntas y experiencias individuales.</p></article>
+                  <article><span>Durante</span><p>Comentarios, contrastes, versiones, acuerdos y criterios.</p></article>
+                  <article><span>Después</span><p>Producto integrado, reflexión y conocimiento reutilizable.</p></article>
+                </div>
+                <aside class="exploration-prompt"><strong>Pregunta de exploración</strong><p>¿Cómo evitarías que las voces más visibles oculten los aportes de otros integrantes?</p></aside>
+              </div>
+            </details>
+
+            <article class="video-card" data-video-card>
+              <div class="video-card-copy">
+                <span class="visual-label">Video verificado</span>
+                <h2>Collective Learning: colaboración en línea</h2>
+                <p>Complementa el ciclo con una explicación breve sobre el potencial de aprender y producir en red.</p>
+                <dl><dt>Canal</dt><dd>CIFICE</dd><dt>Duración</dt><dd>2:49</dd></dl>
+                <p class="video-question"><strong>Después de verlo:</strong> ¿qué condición convierte varios aportes en una construcción realmente colectiva?</p>
+                <a href="https://www.youtube.com/watch?v=s5a9WFTJQhQ" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+              </div>
+              <div class="video-frame" data-video-slot="s5a9WFTJQhQ">
+                <button class="button button-primary" type="button" data-load-video="s5a9WFTJQhQ" data-video-title="Collective Learning: colaboración en línea">Reproducir video</button>
+              </div>
+            </article>
+
+            <details class="module-sources">
+              <summary>Fuentes y recursos consultados</summary>
+              <ul>
+                <li>UNESCO. Casebourne, I. y Wegerif, R. <em>AI and Education for Collective Intelligence: A Futures Perspective</em> (2025). <a href="https://www.unesco.org/en/articles/ai-and-education-collective-intelligence-futures-perspective" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>OECD. <em>PISA 2015 Collaborative Problem Solving</em>. <a href="https://www.oecd.org/en/topics/sub-issues/student-problem-solving-skills/pisa-2015-collaborative-problem-solving.html" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>Guía didáctica local, construcción colectiva del conocimiento (2026).</li>
+              </ul>
+              <p>Fecha de consulta de enlaces: 13 de julio de 2026.</p>
+            </details>
+
+            <section class="topic-check" data-topic-check="inteligencia" aria-labelledby="intelligenceCheckTitle">
+              <div><span class="check-label">Comprobación breve</span><h2 id="intelligenceCheckTitle">¿Qué fortalece la inteligencia colectiva?</h2></div>
+              <fieldset><legend class="sr-only">Selecciona una respuesta</legend><label><input type="radio" name="check-inteligencia" value="a" /> Integrar aportes diversos y conservar evidencia de las decisiones.</label><label><input type="radio" name="check-inteligencia" value="b" /> Dejar que una sola persona decida por rapidez.</label><label><input type="radio" name="check-inteligencia" value="c" /> Evitar el desacuerdo entre perspectivas.</label></fieldset>
+              <div class="check-actions"><button class="button button-primary" type="button" data-check-topic="inteligencia">Comprobar y continuar</button><p class="feedback" data-topic-feedback="inteligencia" aria-live="polite"></p></div>
+            </section>
+          </section>
+
+          <section class="view" data-view="estrategias" aria-labelledby="strategiesTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 7 · Módulo 6</p>
+                <h1 id="strategiesTitle">Estrategias mediadas por TIC</h1>
+                <p>La tecnología se integra con intención didáctica para investigar, debatir, crear y reflexionar.</p>
+              </div>
+              <span class="topic-status" data-topic-status="estrategias">Bloqueado</span>
+            </div>
+
+            <article class="visual-card" aria-labelledby="strategiesVisualTitle">
+              <div class="visual-card-heading">
+                <div>
+                  <span class="visual-label">Infografía original 6</span>
+                  <h2 id="strategiesVisualTitle">Mapa de estrategias TIC</h2>
+                  <p>Selecciona una estrategia para revisar su objetivo, papel del estudiante, herramienta, producto y ejemplo.</p>
+                </div>
+                <button class="icon-text-button" type="button" data-expand-visual="tic-strategies">Ver ampliada</button>
+              </div>
+              <div class="visual-stage" data-visual="tic-strategies" aria-label="Mapa interactivo de seis estrategias pedagógicas mediadas por TIC"></div>
+              <details class="visual-explainer"><summary>Ver explicación</summary><p>La estrategia define cómo se aprende; la tecnología apoya la investigación, el intercambio, la producción y la documentación del proceso.</p></details>
+              <p class="visual-source">Fuente base: guía didáctica local y centros universitarios de innovación docente.</p>
+            </article>
+
+            <section class="topic-summary" aria-labelledby="strategiesSummaryTitle">
+              <span>Nivel 2 · Resumen</span>
+              <h2 id="strategiesSummaryTitle">La intención didáctica organiza la tecnología</h2>
+              <p>
+                Las estrategias mediadas por TIC usan la tecnología para investigar, debatir, resolver problemas, crear
+                productos y reflexionar. En proyectos, el equipo responde a un reto auténtico y produce un resultado
+                visible; en problemas, construye y justifica una solución abierta; en aula invertida, revisa contenidos
+                antes de aplicar lo aprendido; los foros documentan argumentos; los portafolios conservan avances; y las
+                comunidades sostienen el intercambio. Una estrategia es sólida cuando articula objetivo, participación,
+                evidencia, criterios de evaluación, retroalimentación oportuna y acompañamiento docente.
+              </p>
+            </section>
+
+            <article class="visual-card" aria-labelledby="activityRouteTitle">
+              <div class="visual-card-heading">
+                <div>
+                  <span class="visual-label">Infografía original 7 · Diagrama de proceso</span>
+                  <h2 id="activityRouteTitle">Ruta para crear una actividad colaborativa</h2>
+                  <p>Siete decisiones conectan el objetivo con la evaluación del proceso y del resultado.</p>
+                </div>
+                <button class="icon-text-button" type="button" data-expand-visual="activity-route">Ver ampliada</button>
+              </div>
+              <div class="visual-stage" data-visual="activity-route" aria-label="Proceso de siete pasos para crear una actividad colaborativa"></div>
+              <details class="visual-explainer"><summary>Ver explicación</summary><p>Usa esta ruta como preparación para el laboratorio: cada paso produce una decisión que luego deberá aparecer en la planeación grupal.</p></details>
+              <p class="visual-source">Fuente base: síntesis original de la guía didáctica local y recomendaciones universitarias para diseñar trabajo grupal.</p>
+            </article>
+
+            <details class="deep-dive">
+              <summary>Profundizar en el tema</summary>
+              <div class="deep-dive-content">
+                <section><h2>Principios para una estrategia sólida</h2><p>El reto debe ser auténtico, la investigación guiada, la colaboración visible, el producto comunicable y la reflexión parte del cierre.</p></section>
+                <div class="principle-strip" aria-label="Principios de una estrategia mediada por TIC"><span>Reto auténtico</span><span>Fuentes confiables</span><span>Roles y acuerdos</span><span>Producto visible</span><span>Reflexión</span></div>
+                <aside class="example-callout"><strong>Aplicación práctica</strong><p>Ante la baja participación en un curso virtual, un equipo puede usar aprendizaje basado en problemas, analizar evidencias, proponer una intervención y justificarla en una presentación compartida.</p></aside>
+                <aside class="exploration-prompt"><strong>Pregunta de exploración</strong><p>¿Qué estrategia se ajusta mejor a un problema abierto sin una única respuesta correcta?</p></aside>
+              </div>
+            </details>
+
+            <article class="video-card" data-video-card>
+              <div class="video-card-copy">
+                <span class="visual-label">Video verificado</span>
+                <h2>Aprendizaje colaborativo para el mundo digital</h2>
+                <p>Presenta una mirada sobre aprendizaje, autonomía y colaboración en contextos digitales.</p>
+                <dl><dt>Canal</dt><dd>BCNChile</dd><dt>Duración</dt><dd>8:02</dd></dl>
+                <p class="video-question"><strong>Después de verlo:</strong> ¿qué cambiarías en el papel del docente al aplicar una estrategia colaborativa?</p>
+                <a href="https://www.youtube.com/watch?v=dvpmFfMjSOo" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+              </div>
+              <div class="video-frame" data-video-slot="dvpmFfMjSOo">
+                <button class="button button-primary" type="button" data-load-video="dvpmFfMjSOo" data-video-title="Aprendizaje colaborativo para el mundo digital">Reproducir video</button>
+              </div>
+            </article>
+
+            <details class="module-sources">
+              <summary>Fuentes y recursos consultados</summary>
+              <ul>
+                <li>Cornell University, Center for Teaching Innovation. <em>Flipping the Classroom</em>. <a href="https://teaching.cornell.edu/teaching-resources/active-collaborative-learning/flipping-classroom" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>University of Connecticut. <em>Problem Based Learning</em>. <a href="https://cetl.uconn.edu/resources/design-your-course/teaching-and-learning-techniques/problem-based-learning/" target="_blank" rel="noopener noreferrer">Consultar fuente</a>.</li>
+                <li>Guía didáctica local, estrategias pedagógicas mediadas por TIC (2026).</li>
+              </ul>
+              <p>Fecha de consulta de enlaces: 13 de julio de 2026.</p>
+            </details>
+
+            <section class="topic-check" data-topic-check="estrategias" aria-labelledby="strategiesCheckTitle">
+              <div><span class="check-label">Comprobación breve</span><h2 id="strategiesCheckTitle">¿Qué distingue al aprendizaje basado en problemas?</h2></div>
+              <fieldset><legend class="sr-only">Selecciona una respuesta</legend><label><input type="radio" name="check-estrategias" value="a" /> Repetir un procedimiento con una respuesta única.</label><label><input type="radio" name="check-estrategias" value="b" /> Analizar un problema abierto, investigar y justificar una solución.</label><label><input type="radio" name="check-estrategias" value="c" /> Ver un recurso sin discutirlo ni aplicarlo.</label></fieldset>
+              <div class="check-actions"><button class="button button-primary" type="button" data-check-topic="estrategias">Comprobar y desbloquear actividades</button><p class="feedback" data-topic-feedback="estrategias" aria-live="polite"></p></div>
+            </section>
+          </section>
+
+          <section class="view" data-view="actividades" aria-labelledby="activitiesTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 8 · Práctica</p>
+                <h1 id="activitiesTitle">Laboratorio de actividades</h1>
+                <p>Aplica los conceptos en cinco retos con retroalimentación y evidencia de avance.</p>
+              </div>
+              <span id="activitiesStatus" class="topic-status">Bloqueado</span>
+            </div>
+
+            <aside class="activity-guide">
+              <img
+                src="assets/presentadora-secundaria.png"
+                alt="Presentadora explicando las actividades prácticas"
+                width="280"
+                height="280"
+                loading="lazy"
+              />
+              <p>Lee cada situación con calma. Puedes reintentar los retos y conservarás tu mejor avance.</p>
+            </aside>
+
+            <div id="activityTabs" class="subnav" role="tablist" aria-label="Actividades prácticas">
+              <button type="button" role="tab" aria-selected="true" data-activity-tab="diagnostico">1. Diagnóstico</button>
+              <button type="button" role="tab" aria-selected="false" data-activity-tab="clasificacion">2. Clasificación</button>
+              <button type="button" role="tab" aria-selected="false" data-activity-tab="relacionar">3. Herramientas</button>
+              <button type="button" role="tab" aria-selected="false" data-activity-tab="equipo">4. Construcción de equipo</button>
+              <button type="button" role="tab" aria-selected="false" data-activity-tab="caso">5. Caso aplicado</button>
+            </div>
+
+            <section class="activity-panel" data-activity-panel="diagnostico" aria-labelledby="diagnosticTitle">
+              <div class="activity-heading"><div><span>Actividad 1</span><h2 id="diagnosticTitle">Diagnóstico conceptual</h2><p>Cinco preguntas, una por pantalla, con explicación inmediata.</p></div><strong id="diagnosticAttempts">Intentos: 0</strong></div>
+              <div id="diagnosticQuiz" class="question-stage"></div>
+              <div class="activity-actions"><button id="diagnosticCheck" class="button button-primary" type="button">Comprobar respuesta</button><button id="diagnosticNext" class="button button-secondary" type="button" hidden>Siguiente</button><button id="diagnosticRetry" class="button button-secondary" type="button" hidden>Reintentar incorrectas</button><button class="text-button" type="button" data-reset-activity="diagnostico">Reiniciar actividad</button></div>
+              <p id="diagnosticFeedback" class="feedback feedback-block" aria-live="polite"></p>
+            </section>
+
+            <section class="activity-panel" data-activity-panel="clasificacion" aria-labelledby="classificationTitle" hidden>
+              <div class="activity-heading"><div><span>Actividad 2</span><h2 id="classificationTitle">Clasificación de situaciones</h2><p>Asigna cada situación a trabajo individual, cooperativo o colaborativo.</p></div><strong id="classificationAttempts">Intentos: 0</strong></div>
+              <div id="classificationItems" class="classification-list"></div>
+              <div class="activity-actions"><button id="classificationCheck" class="button button-primary" type="button">Comprobar clasificación</button><button class="button button-secondary" type="button" data-reset-activity="clasificacion">Reiniciar actividad</button></div>
+              <p id="classificationFeedback" class="feedback feedback-block" aria-live="polite"></p>
+            </section>
+
+            <section class="activity-panel" data-activity-panel="relacionar" aria-labelledby="matchingTitle" hidden>
+              <div class="activity-heading"><div><span>Actividad 3</span><h2 id="matchingTitle">Relacionar necesidades y herramientas</h2><p>Selecciona el recurso más adecuado para cada propósito educativo.</p></div><strong id="matchingAttempts">Intentos: 0</strong></div>
+              <div id="matchingItems" class="matching-list"></div>
+              <div class="activity-actions"><button id="matchingCheck" class="button button-primary" type="button">Comprobar relaciones</button><button class="button button-secondary" type="button" data-reset-activity="relacionar">Reiniciar actividad</button></div>
+              <p id="matchingFeedback" class="feedback feedback-block" aria-live="polite"></p>
+            </section>
+
+            <section class="activity-panel" data-activity-panel="equipo" aria-labelledby="teamTitle" hidden>
+              <div class="activity-heading"><div><span>Actividad 4</span><h2 id="teamTitle">Construcción de equipo</h2><p>Resuelve un caso de comunicación y distribución del trabajo.</p></div><strong id="teamAttempts">Intentos: 0</strong></div>
+              <div class="case-prompt"><strong>Caso</strong><p>Cuatro estudiantes deben preparar una propuesta de intervención. Se comunican por varios canales, duplican tareas y no pueden demostrar quién aportó cada idea.</p></div>
+              <form id="teamBuilderForm" class="team-builder-form">
+                <label>Objetivo<select name="objective" required><option value="">Selecciona</option><option>Construir una propuesta integrada con evidencia de cada aporte</option><option>Entregar cuatro documentos separados</option><option>Finalizar rápido sin revisar</option></select></label>
+                <label>Roles<select name="roles" required><option value="">Selecciona</option><option>Coordinador, relator, curador de fuentes y revisor</option><option>Un líder que realiza todo</option><option>Sin roles definidos</option></select></label>
+                <label>Herramienta<select name="tool" required><option value="">Selecciona</option><option>Documento compartido con historial de versiones</option><option>Mensajes privados sin archivo común</option><option>Cuatro documentos locales</option></select></label>
+                <label>Canal de comunicación<select name="channel" required><option value="">Selecciona</option><option>Canal único y reunión breve con acta</option><option>Cualquier canal sin horarios</option><option>Solo llamadas individuales</option></select></label>
+                <label>Evidencia<select name="evidence" required><option value="">Selecciona</option><option>Comentarios, versiones y tablero de tareas</option><option>Únicamente el archivo final</option><option>Recuerdos de la reunión</option></select></label>
+                <label>Norma de trabajo<select name="rule" required><option value="">Selecciona</option><option>Revisar aportes, registrar acuerdos y avisar bloqueos</option><option>Cambiar el trabajo de otros sin informar</option><option>Esperar hasta el día de entrega</option></select></label>
+              </form>
+              <div class="activity-actions"><button id="teamBuildCheck" class="button button-primary" type="button">Generar plan grupal</button><button class="button button-secondary" type="button" data-reset-activity="equipo">Reiniciar actividad</button></div>
+              <div id="generatedTeamPlan" class="generated-plan" aria-live="polite"></div>
+              <p id="teamFeedback" class="feedback feedback-block" aria-live="polite"></p>
+            </section>
+
+            <section class="activity-panel" data-activity-panel="caso" aria-labelledby="caseTitle" hidden>
+              <div class="activity-heading"><div><span>Actividad 5</span><h2 id="caseTitle">Caso aplicado</h2><p>Escribe una propuesta y comprueba qué criterios pedagógicos integraste.</p></div><strong id="caseAttempts">Intentos: 0</strong></div>
+              <div class="case-prompt"><strong>Caso</strong><p>En un curso universitario, un equipo debe crear una guía para prevenir la desinformación. Dos estudiantes concentran las decisiones, otro integrante entrega tarde y una estudiante no puede conectarse a las reuniones sincrónicas. El producto tiene información valiosa, pero no existen acuerdos, historial de cambios ni revisión entre pares.</p></div>
+              <div class="visible-criteria"><h3>Tu propuesta debe incluir</h3><ul><li>Acuerdos de trabajo.</li><li>Roles o responsabilidades.</li><li>Una herramienta digital pertinente.</li><li>Una evidencia del proceso.</li><li>Una estrategia de retroalimentación.</li></ul></div>
+              <label class="textarea-label" for="caseResponse">Propuesta de solución</label>
+              <textarea id="caseResponse" rows="9" placeholder="Explica cómo reorganizarías el trabajo del equipo..."></textarea>
+              <div class="activity-actions"><button id="caseCheck" class="button button-primary" type="button">Comprobar propuesta</button><button class="button button-secondary" type="button" data-reset-activity="caso">Reiniciar actividad</button></div>
+              <div id="caseCriteriaResult" class="criteria-result" aria-live="polite"></div>
+              <p id="caseFeedback" class="feedback feedback-block" aria-live="polite"></p>
+            </section>
+          </section>
+
+          <section class="view" data-view="evaluacion" aria-labelledby="evaluationTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 9 · Cierre académico</p>
+                <h1 id="evaluationTitle">Evaluación final y autoevaluación</h1>
+                <p>Integra lo aprendido, revisa tus fortalezas y reconoce los temas que debes repasar.</p>
+              </div>
+              <span id="evaluationStatus" class="topic-status">Bloqueado</span>
+            </div>
+
+            <div id="evaluationTabs" class="subnav" role="tablist" aria-label="Secciones de evaluación">
+              <button type="button" role="tab" aria-selected="true" data-evaluation-tab="prueba">Evaluación final</button>
+              <button type="button" role="tab" aria-selected="false" data-evaluation-tab="rubrica">Rúbrica</button>
+              <button type="button" role="tab" aria-selected="false" data-evaluation-tab="lista">Lista de chequeo</button>
+            </div>
+
+            <section class="evaluation-panel" data-evaluation-panel="prueba" aria-labelledby="finalTestTitle">
+              <div class="evaluation-overview">
+                <div><span class="panel-label">10 preguntas · Aprobación mínima: 70%</span><h2 id="finalTestTitle">Evaluación integradora</h2><p>Responde todas las preguntas y entrega cuando estés listo. Las explicaciones aparecerán después.</p></div>
+                <dl><div><dt>Intentos</dt><dd id="evaluationAttempts">0</dd></div><div><dt>Mejor resultado</dt><dd id="evaluationBest">0%</dd></div></dl>
+              </div>
+              <form id="finalEvaluationForm" class="evaluation-form"></form>
+              <div class="evaluation-actions"><button id="submitEvaluation" class="button button-primary" type="button">Entregar evaluación</button><button id="retryEvaluation" class="button button-secondary" type="button" hidden>Repetir evaluación</button></div>
+              <div id="evaluationResult" class="evaluation-result" aria-live="polite"></div>
+            </section>
+
+            <section class="evaluation-panel" data-evaluation-panel="rubrica" aria-labelledby="rubricTitle" hidden>
+              <div class="section-heading"><h2 id="rubricTitle">Rúbrica del producto colaborativo</h2><p>Úsala para valorar el proceso y el resultado final del equipo.</p></div>
+              <div class="rubric-filters" aria-label="Filtrar niveles de desempeño">
+                <button class="chip-button active" type="button" data-rubric-filter="all">Todos</button>
+                <button class="chip-button" type="button" data-rubric-filter="superior">Superior</button>
+                <button class="chip-button" type="button" data-rubric-filter="alto">Alto</button>
+                <button class="chip-button" type="button" data-rubric-filter="basico">Básico</button>
+                <button class="chip-button" type="button" data-rubric-filter="bajo">Bajo</button>
+              </div>
+              <div class="responsive-table rubric-table" tabindex="0">
+                <table id="rubricTable">
+                  <caption>Descriptores de desempeño por criterio</caption>
+                  <thead><tr><th scope="col">Criterio</th><th scope="col" data-level="superior">Superior</th><th scope="col" data-level="alto">Alto</th><th scope="col" data-level="basico">Básico</th><th scope="col" data-level="bajo">Bajo</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Comprensión conceptual</th><td data-level="superior">Explica con precisión y ejemplos.</td><td data-level="alto">Explica con claridad general.</td><td data-level="basico">Presenta ideas parciales.</td><td data-level="bajo">Confunde conceptos centrales.</td></tr>
+                    <tr><th scope="row">Participación</th><td data-level="superior">Todos aportan y revisan.</td><td data-level="alto">La mayoría participa con constancia.</td><td data-level="basico">La participación es desigual.</td><td data-level="bajo">No hay evidencia suficiente.</td></tr>
+                    <tr><th scope="row">Argumentación</th><td data-level="superior">Decisiones sustentadas con evidencia.</td><td data-level="alto">Razones claras y pertinentes.</td><td data-level="basico">Justificación superficial.</td><td data-level="bajo">Afirmaciones sin sustento.</td></tr>
+                    <tr><th scope="row">Calidad del producto</th><td data-level="superior">Integrado, completo y coherente.</td><td data-level="alto">Claro, con ajustes menores.</td><td data-level="basico">Cumple lo mínimo.</td><td data-level="bajo">Incompleto o fragmentado.</td></tr>
+                    <tr><th scope="row">Selección de herramientas</th><td data-level="superior">Pertinente, accesible y justificada.</td><td data-level="alto">Adecuada para el propósito.</td><td data-level="basico">Uso limitado o poco justificado.</td><td data-level="bajo">Uso superficial o inadecuado.</td></tr>
+                    <tr><th scope="row">Responsabilidad</th><td data-level="superior">Cumplimiento autónomo y apoyo mutuo.</td><td data-level="alto">Cumple compromisos acordados.</td><td data-level="basico">Requiere recordatorios frecuentes.</td><td data-level="bajo">Incumple sin comunicar.</td></tr>
+                    <tr><th scope="row">Retroalimentación entre pares</th><td data-level="superior">Es específica, respetuosa y mejora el producto.</td><td data-level="alto">Es pertinente y respetuosa.</td><td data-level="basico">Es general y poco accionable.</td><td data-level="bajo">No existe o resulta descalificadora.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="evaluation-panel" data-evaluation-panel="lista" aria-labelledby="checklistTitle" hidden>
+              <div class="section-heading"><h2 id="checklistTitle">Lista de chequeo antes de entregar</h2><p>Este registro orienta tu revisión y no modifica el puntaje ni el progreso.</p></div>
+              <form id="deliveryChecklist" class="delivery-checklist">
+                <label><input type="checkbox" name="roles" /> El equipo definió roles y responsabilidades.</label>
+                <label><input type="checkbox" name="integration" /> El producto integra aportes de todos los integrantes.</label>
+                <label><input type="checkbox" name="tool" /> La herramienta digital responde al objetivo de aprendizaje.</label>
+                <label><input type="checkbox" name="evidence" /> Existen comentarios, versiones, actas o tableros como evidencia.</label>
+                <label><input type="checkbox" name="sources" /> La información está organizada, escrita con claridad y citada.</label>
+                <label><input type="checkbox" name="feedback" /> El equipo realizó revisión y retroalimentación entre pares.</label>
+                <label><input type="checkbox" name="reflection" /> Se documentaron logros, dificultades y mejoras.</label>
+              </form>
+              <p id="checklistStatus" class="saved-status" aria-live="polite"></p>
+            </section>
+          </section>
+
+          <section class="view" data-view="anexo" aria-labelledby="plannerTitle" hidden>
+            <div class="page-heading">
+              <div>
+                <p class="eyebrow">Etapa 10 · Recurso permanente</p>
+                <h1 id="plannerTitle">Planeación grupal</h1>
+                <p>Organiza el producto, los responsables, las evidencias y la retroalimentación del equipo.</p>
+              </div>
+              <span class="topic-status available-status">Disponible</span>
+            </div>
+
+            <section class="resource-library" aria-labelledby="resourceLibraryTitle">
+              <div class="section-heading">
+                <div><span class="visual-label">Recurso complementario</span><h2 id="resourceLibraryTitle">Explora otros recursos</h2></div>
+                <p>Filtra lecturas, videos, herramientas, casos e infografías sin alterar tu progreso.</p>
+              </div>
+              <div class="resource-filters" role="group" aria-label="Filtrar recursos por tipo">
+                <button type="button" data-resource-filter="todos" aria-pressed="true">Todos</button>
+                <button type="button" data-resource-filter="infografias" aria-pressed="false">Infografías</button>
+                <button type="button" data-resource-filter="videos" aria-pressed="false">Videos</button>
+                <button type="button" data-resource-filter="lecturas" aria-pressed="false">Lecturas</button>
+                <button type="button" data-resource-filter="herramientas" aria-pressed="false">Herramientas</button>
+                <button type="button" data-resource-filter="casos" aria-pressed="false">Casos educativos</button>
+              </div>
+              <div id="resourceGallery" class="resource-gallery" aria-live="polite"></div>
+            </section>
+
+            <form id="plannerForm" class="planner-form">
+              <label>Nombre del equipo<input type="text" name="teamName" autocomplete="organization" /></label>
+              <label>Objetivo<textarea name="objective" rows="3"></textarea></label>
+              <label>Integrantes<textarea name="members" rows="3" placeholder="Nombres de los integrantes"></textarea></label>
+              <label>Roles<textarea name="roles" rows="3" placeholder="Coordinación, relatoría, fuentes, revisión..."></textarea></label>
+              <label>Herramientas<textarea name="tools" rows="3"></textarea></label>
+              <label>Tareas<textarea name="tasks" rows="3"></textarea></label>
+              <label>Fechas<textarea name="dates" rows="3"></textarea></label>
+              <label>Evidencias<textarea name="evidence" rows="3" placeholder="Versiones, comentarios, actas, tablero..."></textarea></label>
+              <label class="wide-field">Acuerdos<textarea name="agreements" rows="4"></textarea></label>
+              <label class="wide-field">Estrategia de retroalimentación<textarea name="feedbackStrategy" rows="4"></textarea></label>
+            </form>
+
+            <div class="planner-actions">
+              <button id="savePlanner" class="button button-primary" type="button">Guardar borrador</button>
+              <button id="copyPlanner" class="button button-secondary" type="button">Copiar resumen</button>
+              <button id="printPlanner" class="button button-secondary" type="button">Imprimir</button>
+              <button id="clearPlanner" class="text-button danger-text" type="button">Limpiar formulario</button>
+            </div>
+            <p id="plannerStatus" class="saved-status" aria-live="polite"></p>
+
+            <section class="document-panel" aria-labelledby="documentTitle">
+              <img
+                src="assets/presentadora-secundaria.png"
+                alt="Presentadora de la unidad junto al documento de apoyo"
+                width="320"
+                height="320"
+                loading="lazy"
+              />
+              <div><span class="panel-label">Material de consulta</span><h2 id="documentTitle">Guía didáctica completa</h2><p>Consulta la teoría ampliada, la rúbrica, el glosario, las actividades y la plantilla original.</p><div class="document-actions"><a class="button button-primary" href="documentos/CONTENIDOS_UNIDAD_2_COMPLETO.docx" download>Descargar documento Word</a><a class="button button-secondary" href="FUENTES.md" target="_blank">Revisar registro de fuentes</a></div></div>
+            </section>
+
+            <section class="references" aria-labelledby="referencesTitle">
+              <h2 id="referencesTitle">Bibliografía de apoyo</h2>
+              <ul><li>Dillenbourg, P. (1999). <cite>What do you mean by collaborative learning?</cite></li><li>Johnson, D. W., Johnson, R. T. y Holubec, E. J. (1999). <cite>El aprendizaje cooperativo en el aula</cite>.</li><li>UNESCO. (2019). <cite>Marco de competencias de los docentes en materia de TIC</cite>.</li><li>Siemens, G. (2005). <cite>Connectivism: A learning theory for the digital age</cite>.</li></ul>
+            </section>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="messageDialog" class="message-dialog" aria-labelledby="dialogTitle">
+      <div class="dialog-accent" aria-hidden="true"></div>
+      <h2 id="dialogTitle">Sección bloqueada</h2>
+      <p id="dialogMessage"></p>
+      <div class="dialog-actions">
+        <button id="dialogPrimary" class="button button-primary" type="button">Ir a lo pendiente</button>
+        <button id="dialogClose" class="button button-secondary" type="button">Cerrar</button>
+      </div>
+    </dialog>
+
+    <dialog id="visualDialog" class="visual-dialog" aria-labelledby="visualDialogTitle">
+      <div class="visual-dialog-header">
+        <div><span class="visual-label">Vista ampliada</span><h2 id="visualDialogTitle">Recurso visual</h2></div>
+        <button id="visualDialogClose" class="icon-button" type="button" aria-label="Cerrar vista ampliada" title="Cerrar">×</button>
+      </div>
+      <div id="visualDialogBody" class="visual-dialog-body"></div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="script.js"></script>
+  </body>
+</html>
